@@ -7,12 +7,12 @@ import re
 from seo_analyzer import SEOAnalyzer
 from preview_generator import PreviewGenerator
 
-# Configure page
+# Configure page with mobile optimization
 st.set_page_config(
     page_title="SEO Meta Tag Analyzer",
     page_icon="🔍",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"  # Start with sidebar collapsed on mobile
 )
 
 # Custom CSS for responsive design and improved styling
@@ -126,23 +126,115 @@ st.markdown("""
     /* Responsive adjustments for mobile */
     @media (max-width: 768px) {
         .main .block-container {
-            padding-left: 1rem;
-            padding-right: 1rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            padding-top: 1rem;
         }
         
         .stButton > button {
             height: 2.5rem;
             font-size: 14px;
+            margin: 8px 0;
         }
         
         [data-testid="metric-container"] {
-            padding: 0.75rem;
+            padding: 0.5rem;
+            margin: 4px 0;
         }
         
         .stTabs [data-baseweb="tab"] {
             height: 40px;
-            padding: 0 12px;
+            padding: 0 8px;
+            font-size: 13px;
+            min-width: auto;
+        }
+        
+        .stTabs [data-baseweb="tab-list"] {
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .stTextInput > div > div > input {
+            font-size: 16px; /* Prevents zoom on iOS */
+            padding: 10px 12px;
+        }
+        
+        /* Stack columns on mobile */
+        .element-container .row-widget.stColumns {
+            flex-direction: column;
+        }
+        
+        .element-container .row-widget.stColumns > div {
+            width: 100% !important;
+            margin-bottom: 1rem;
+        }
+        
+        /* Sidebar improvements for mobile */
+        .css-1d391kg {
+            padding: 1rem 0.5rem;
+        }
+        
+        /* Better touch targets */
+        .streamlit-expanderHeader {
+            padding: 14px 12px;
             font-size: 14px;
+        }
+        
+        /* Improved preview cards for mobile */
+        [data-testid="stMarkdownContainer"] > div > div {
+            padding: 12px;
+        }
+    }
+    
+    /* Extra small screens */
+    @media (max-width: 480px) {
+        .main .block-container {
+            padding-left: 0.25rem;
+            padding-right: 0.25rem;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            padding-bottom: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 1.25rem;
+        }
+        
+        h3 {
+            font-size: 1.1rem;
+        }
+        
+        .stTabs [data-baseweb="tab"] {
+            font-size: 12px;
+            padding: 0 6px;
+            height: 36px;
+        }
+        
+        [data-testid="metric-container"] {
+            padding: 0.4rem;
+            font-size: 14px;
+        }
+        
+        .stButton > button {
+            height: 2.25rem;
+            font-size: 13px;
+            min-height: 44px; /* iOS touch target minimum */
+        }
+        
+        /* Ensure proper touch targets on small screens */
+        .streamlit-expanderHeader {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Improve text readability on small screens */
+        .stMarkdown p {
+            font-size: 14px;
+            line-height: 1.5;
         }
     }
     
@@ -201,6 +293,21 @@ def main():
     st.title("🔍 SEO Meta Tag Analyzer")
     st.markdown("**Analyze your website's SEO meta tags and get actionable recommendations with live previews**")
     
+    # Mobile-friendly notification
+    st.markdown("""
+    <div style="
+        padding: 8px 12px; 
+        background: linear-gradient(90deg, #e3f2fd 0%, #f3e5f5 100%); 
+        border-radius: 8px; 
+        margin: 8px 0;
+        font-size: clamp(12px, 3vw, 14px);
+        color: #424242;
+        border-left: 4px solid #2196f3;
+    ">
+        📱 Fully optimized for mobile devices • 🔍 Real-time SEO analysis • 📊 Interactive previews
+    </div>
+    """, unsafe_allow_html=True)
+    
     # Add spacing
     st.markdown("<br>", unsafe_allow_html=True)
     
@@ -254,6 +361,23 @@ def main():
             
             **Image specs:** Minimum 300x157px
             """)
+    
+    # Mobile-responsive layout detection and adjustment
+    # Check if mobile view should be forced based on screen width
+    st.markdown("""
+    <script>
+    function checkMobile() {
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+            document.body.classList.add('mobile-view');
+        } else {
+            document.body.classList.remove('mobile-view');
+        }
+    }
+    window.addEventListener('resize', checkMobile);
+    checkMobile();
+    </script>
+    """, unsafe_allow_html=True)
     
     # Main content area with responsive layout
     # Use different layouts for mobile vs desktop
@@ -510,8 +634,9 @@ def display_analysis_results(results, url):
         
         preview_gen = PreviewGenerator(results['meta_tags'], url, results['open_graph'], results['twitter_card'])
         
-        # Responsive layout for social previews
-        col1, col2 = st.columns(2, gap="large")
+        # Mobile-responsive layout for social previews
+        # Use responsive columns that stack on mobile
+        col1, col2 = st.columns([1, 1], gap="medium")
         with col1:
             st.markdown("#### 📘 Facebook/LinkedIn Preview")
             preview_gen.generate_facebook_preview()
@@ -519,6 +644,23 @@ def display_analysis_results(results, url):
         with col2:
             st.markdown("#### 🐦 Twitter Preview")
             preview_gen.generate_twitter_preview()
+        
+        # Mobile-specific improvements
+        st.markdown("""
+        <style>
+        /* Ensure social previews stack properly on mobile */
+        @media (max-width: 768px) {
+            .element-container .row-widget.stColumns {
+                flex-direction: column;
+            }
+            
+            .element-container .row-widget.stColumns > div {
+                width: 100% !important;
+                margin-bottom: 1rem;
+            }
+        }
+        </style>
+        """, unsafe_allow_html=True)
 
 if __name__ == "__main__":
     main()

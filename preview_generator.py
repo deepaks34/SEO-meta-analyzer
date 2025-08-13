@@ -23,45 +23,52 @@ class PreviewGenerator:
         display_title = title[:60] + '...' if len(title) > 60 else title
         display_description = description[:160] + '...' if len(description) > 160 else description
         
-        # Create responsive Google-style preview
+        # Create mobile-optimized Google-style preview
         st.markdown(
             f"""
             <div style="
                 border: 1px solid #dadce0; 
                 border-radius: 12px; 
-                padding: 20px; 
-                margin: 16px 0; 
+                padding: clamp(12px, 4vw, 20px); 
+                margin: clamp(8px, 3vw, 16px) 0; 
                 background: white;
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
                 transition: box-shadow 0.3s ease;
                 max-width: 100%;
                 overflow: hidden;
+                width: 100%;
+                box-sizing: border-box;
             ">
                 <div style="
                     color: #1a0dab; 
-                    font-size: clamp(16px, 4vw, 20px); 
+                    font-size: clamp(14px, 4vw, 20px); 
                     font-weight: 400; 
-                    margin-bottom: 8px; 
+                    margin-bottom: clamp(4px, 2vw, 8px); 
                     text-decoration: none;
                     line-height: 1.3;
                     cursor: pointer;
+                    word-wrap: break-word;
+                    hyphens: auto;
                 ">
                     {display_title}
                 </div>
                 <div style="
                     color: #006621; 
-                    font-size: clamp(12px, 3vw, 14px); 
-                    margin-bottom: 8px;
+                    font-size: clamp(11px, 3vw, 14px); 
+                    margin-bottom: clamp(4px, 2vw, 8px);
                     word-break: break-all;
                     font-family: arial, sans-serif;
+                    line-height: 1.2;
                 ">
                     {self.url}
                 </div>
                 <div style="
                     color: #4d5156; 
-                    font-size: clamp(13px, 3.5vw, 14px); 
+                    font-size: clamp(12px, 3.5vw, 14px); 
                     line-height: 1.4;
                     font-family: arial, sans-serif;
+                    word-wrap: break-word;
+                    hyphens: auto;
                 ">
                     {display_description}
                 </div>
@@ -123,18 +130,20 @@ class PreviewGenerator:
         display_title = title[:100] + '...' if len(title) > 100 else title
         display_description = description[:300] + '...' if len(description) > 300 else description
         
-        # Create responsive Facebook-style preview
+        # Create mobile-optimized Facebook-style preview
         st.markdown(
             f"""
             <div style="
                 border: 1px solid #dadde1; 
                 border-radius: 12px; 
-                margin: 16px 0; 
+                margin: clamp(8px, 3vw, 16px) 0; 
                 background: white; 
                 overflow: hidden;
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
                 transition: box-shadow 0.3s ease;
                 max-width: 100%;
+                width: 100%;
+                box-sizing: border-box;
             ">
                 {f'''<div style="
                     height: clamp(150px, 30vw, 200px); 
@@ -162,30 +171,35 @@ class PreviewGenerator:
                     <div style="font-size: clamp(20px, 5vw, 30px); margin-bottom: 8px;">📷</div>
                     <div>No image specified</div>
                 </div>'''}
-                <div style="padding: 16px;">
+                <div style="padding: clamp(12px, 4vw, 16px);">
                     <div style="
                         color: #606770; 
-                        font-size: clamp(10px, 2.5vw, 12px); 
+                        font-size: clamp(9px, 2.5vw, 12px); 
                         text-transform: uppercase; 
-                        margin-bottom: 6px;
+                        margin-bottom: clamp(4px, 1.5vw, 6px);
                         font-weight: 600;
                         letter-spacing: 0.5px;
+                        word-wrap: break-word;
                     ">
                         {site_name}
                     </div>
                     <div style="
                         color: #1d2129; 
-                        font-size: clamp(14px, 3.5vw, 16px); 
+                        font-size: clamp(13px, 3.5vw, 16px); 
                         font-weight: 600; 
-                        margin-bottom: 6px;
+                        margin-bottom: clamp(4px, 1.5vw, 6px);
                         line-height: 1.3;
+                        word-wrap: break-word;
+                        hyphens: auto;
                     ">
                         {display_title}
                     </div>
                     <div style="
                         color: #606770; 
-                        font-size: clamp(12px, 3vw, 14px); 
+                        font-size: clamp(11px, 3vw, 14px); 
                         line-height: 1.4;
+                        word-wrap: break-word;
+                        hyphens: auto;
                     ">
                         {display_description}
                     </div>
@@ -241,18 +255,20 @@ class PreviewGenerator:
         # Determine image height based on card type
         image_height = "250px" if card_type == "summary_large_image" else "180px"
         
-        # Create responsive Twitter-style preview
+        # Create mobile-optimized Twitter-style preview
         st.markdown(
             f"""
             <div style="
                 border: 1px solid #cfd9de; 
                 border-radius: 16px; 
-                margin: 16px 0; 
+                margin: clamp(8px, 3vw, 16px) 0; 
                 background: white; 
                 overflow: hidden;
                 box-shadow: 0 2px 8px rgba(0,0,0,0.1);
                 transition: box-shadow 0.3s ease;
                 max-width: 100%;
+                width: 100%;
+                box-sizing: border-box;
             ">
                 {f'''<div style="
                     height: clamp(150px, 25vw, {image_height}); 
@@ -284,30 +300,35 @@ class PreviewGenerator:
                     <div style="font-size: clamp(20px, 5vw, 30px); margin-bottom: 8px;">📷</div>
                     <div>No image specified</div>
                 </div>'''}
-                <div style="padding: 16px;">
+                <div style="padding: clamp(12px, 4vw, 16px);">
                     <div style="
                         color: #0f1419; 
-                        font-size: clamp(14px, 3.5vw, 15px); 
+                        font-size: clamp(13px, 3.5vw, 15px); 
                         font-weight: 700; 
-                        margin-bottom: 4px;
+                        margin-bottom: clamp(3px, 1vw, 4px);
                         line-height: 1.3;
+                        word-wrap: break-word;
+                        hyphens: auto;
                     ">
                         {display_title}
                     </div>
                     <div style="
                         color: #536471; 
-                        font-size: clamp(13px, 3vw, 15px); 
+                        font-size: clamp(12px, 3vw, 15px); 
                         line-height: 1.4; 
-                        margin-bottom: 8px;
+                        margin-bottom: clamp(6px, 2vw, 8px);
+                        word-wrap: break-word;
+                        hyphens: auto;
                     ">
                         {display_description}
                     </div>
                     <div style="
                         color: #536471; 
-                        font-size: clamp(12px, 3vw, 14px);
+                        font-size: clamp(11px, 3vw, 14px);
                         display: flex;
                         align-items: center;
                         gap: 4px;
+                        word-break: break-all;
                     ">
                         🔗 {self.domain}
                     </div>
