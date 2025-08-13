@@ -361,6 +361,36 @@ def main():
             
             **Image specs:** Minimum 300x157px
             """)
+        
+        st.markdown("---")
+        
+        # Developer credit with LinkedIn link
+        st.markdown("""
+        <div style="
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            margin: 16px 0;
+            border: 1px solid #dee2e6;
+        ">
+            <div style="font-size: 12px; color: #6c757d; margin-bottom: 4px;">
+                Developed by
+            </div>
+            <a href="https://www.linkedin.com/in/deepak-s-2b97671b4/" target="_blank" style="
+                color: #0066cc;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 14px;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                transition: color 0.3s ease;
+            " onmouseover="this.style.color='#004499'" onmouseout="this.style.color='#0066cc'">
+                💼 Deepak Saxena
+            </a>
+        </div>
+        """, unsafe_allow_html=True)
     
     # Mobile-responsive layout detection and adjustment
     # Check if mobile view should be forced based on screen width
